@@ -55,7 +55,7 @@ The system consists of the following components:
 * Swagger Open API implementation
 * Dockerfile and docker-compose implementation
 
-[API Gateway Ocelot Microservice](API Gateway) which includes:
+[API Gateway Ocelot Microservice](APIGateway) which includes:
 * Implement API Gateways with **Ocelot**
 * Sample microservices/containers to **reroute through the API Gateways**
 * Run multiple different **API Gateway/BFF** container types
