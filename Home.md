@@ -11,6 +11,8 @@ The big picture of the final architecture is as following:
 
 The system consists of the following components:
 
+[Catalog Microservice](Catalog Microservice)
+
 [Catalog Microservice](Catalog Microservice) 
 which includes:
 * ASP.NET Core Web API application
