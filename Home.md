@@ -22,7 +22,7 @@ The system consists of the following components:
 ### Basket microservice which includes:
 * ASP.NET Core Web API application
 * REST API principles, CRUD operations
-* Connection connection with a dockerized instance of **Redis database**
+* Connection with a dockerized instance of **Redis database**
 * **Consuming Discount Grpc Service** for inter-service sync communication to calculate product final price
 * **Publishing BasketCheckout Queue** using **MassTransit** and **RabbitMQ**
 * Swagger Open API implementation
@@ -30,23 +30,19 @@ The system consists of the following components:
 
 ### Discount microservice which includes:
 * ASP.NET Grpc Server application
-* Build a Highly Performant inter-service gRPC Communication with Basket Microservice
-* Exposing Grpc Services with creating Protobuf messages
+* Building a Highly Performant inter-service gRPC communication with Basket Microservice
+* Exposing Grpc Services by creating Protobuf messages
 * Using Dapper for micro-orm implementation to simplify data access and ensure high performance
-* PostgreSQL database connection and containerization
+* Connection with a dockerized instance of PostgreSQL database
 * Dockerfile and docker-compose implementation
 
 <u>**_Microservices Communication_**</u>
 * Sync inter-service gRPC Communication
-* Async Microservices Communication with RabbitMQ Message-Broker Service
+* Async Microservices Communication using RabbitMQ Message-Broker Service
 * Using RabbitMQ Publish/Subscribe Topic Exchange Model
 * Using MassTransit for abstraction over RabbitMQ Message-Broker system
 * Publishing BasketCheckout event queue from Basket microservices and Subscribing this event from Ordering microservices
 * Create RabbitMQ EventBus.Messages Common Class Library and add references Microservices
-
-
-
-
 
 
 ### Ordering microservice which includes:
@@ -54,7 +50,39 @@ The system consists of the following components:
 * Implementing **DDD, CQRS and Clean Architecture** using **Best Practices**
 * Developing **CQRS** with using **MediatR, FluentValidation and AutoMapper** nuget packages
 * **Consuming RabbitMQ BasketCheckout** event queue using **MassTransit-RabbitMQ Configuration**
-* SqlServer database connection and containerization
-* Using Entity Framework Core ORM and auto migrate to SqlServer when application Startup
+* Connection with a dockerized instance of **SqlServer**
+* Using **Entity Framework Core** ORM and auto migrate to SqlServer when application Startup
 * Swagger Open API implementation
 * Dockerfile and docker-compose implementation
+
+###API Gateway Ocelot microservice which includes:
+* Implement API Gateways with **Ocelot**
+* Sample microservices/containers to **reroute through the API Gateways**
+* Run multiple different **API Gateway/BFF** container types
+* The **Gateway aggregation pattern** in Shopping.Aggregator
+* Dockerfile and docker-compose implementation
+
+###WebUI ShoppingApp microservice which includes:
+* ASP.NET Core Web Application with Bootstrap 4 and Razor template
+* Call Ocelot APIs with HttpClientFactory and Polly
+* Aspnet core razor tools — View Components, partial Views, Tag Helpers, Model Bindings and Validations, Razor Sections etc..
+* Dockerfile and docker-compose implementation
+
+###Microservices Cross-Cutting Implementations
+* Implementing **Centralized Distributed Logging with Elastic Stack (ELK); Elasticsearch, Logstash, Kibana** and **SeriLog** for Microservices
+* Use the **HealthChecks** feature in back-end ASP.NET microservices
+* Using **Watchdog** in separate service that can watch health and load across services, and report health about the microservices by querying with the 
+  **HealthChecks**
+
+###Microservices Resilience Implementations
+* Making Microservices more **resilient** Use **IHttpClientFactory** to implement resilient **HTTP requests**
+* Implement **Retry** and **Circuit Breaker patterns** with exponential backoff with **IHttpClientFactory** and **Polly** policies
+
+###Ancillary Containers
+* Use **Portainer** for Container lightweight management UI which allows you to easily manage your different Docker environments
+* **pgAdmin PostgreSQL** Tools feature rich Open Source administration and development platform for PostgreSQL
+
+##Docker Compose establishment with all microservices on docker;
+* Containerization of microservices
+* Containerization of databases
+* Override Environment variables
