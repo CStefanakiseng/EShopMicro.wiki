@@ -4,7 +4,7 @@ Basket Microservice is implemented using Layered Architecture.
 ![basket_architecture](https://github.com/CStefanakiseng/EShopMicro/assets/15789797/a6a6756c-8b08-4fcf-b45d-3deb177c629b)
 
 
-<u>Service Layer:</u> The main interface of the business logic layer with the presentation layer. In this layer the Catalog API exists.
+<u>Service Layer:</u> The main interface of the business logic layer with the presentation layer. In this layer the Basket API exists.
 
 <u>Business Logic Layer:</u> The business rules are implemented here. This is the layer where the domain with all business rules exists.
 
